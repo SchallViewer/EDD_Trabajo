@@ -1,0 +1,13 @@
+pc 2.py
+pc1.py
+*.xlsx
+*.csv
+!Snitch_Fashion_Sales_Uncleaned.csv
+taller.py
+Practica Calificada 1.py
+*.ipynb
+*.md
+.vscode
+_pycache_/*
+*.pyc
+/_pycache_/
