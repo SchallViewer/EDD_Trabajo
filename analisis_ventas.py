@@ -19,7 +19,7 @@ COLUMNAS_CATEGORIA = ["Posición", "Categoría", "Ganancia total", "Pedidos",
                       "Pedidos con pérdida"]
 COLUMNAS_MESES = ["Mes", "Pedidos"]
 
-# Tabla de equivalencias: la posición i de una lista corresponde a la de la otra.
+
 VARIANTES_CIUDAD = ["mumbai", "ahmedabad", "delhi", "pune", "bangalore",
                     "bengaluru", "hyd", "hyderbad", "hyderabad"]
 CIUDAD_OFICIAL = ["Mumbai", "Ahmedabad", "Delhi", "Pune", "Bangalore",
@@ -46,18 +46,17 @@ def cargar_registros(ruta):
     return registros
 
 
-# ---------------------------------------------------------------- Etapa 2
 def normalizar_ciudad(texto):
     if texto is None:
         return None
     limpio = texto.strip().lower()
-    for i in range(len(VARIANTES_CIUDAD)):  # búsqueda lineal sobre 9 elementos
+    for i in range(len(VARIANTES_CIUDAD)): 
         if VARIANTES_CIUDAD[i] == limpio:
             return CIUDAD_OFICIAL[i]
     return None
 
 
-# ---------------------------------------------------------------- Etapa 3
+
 def dias_del_mes(anio, mes):
     dias = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     bisiesto = (anio % 4 == 0 and anio % 100 != 0) or anio % 400 == 0
@@ -114,7 +113,7 @@ def depurar_ciudades_y_fechas(registros):
     return stats
 
 
-# ---------------------------------------------------------------- Etapa 4
+
 def mezclar(registros, izq, der):
     resultado = []
     i = j = 0
@@ -130,7 +129,7 @@ def mezclar(registros, izq, der):
     return resultado
 
 
-def ordenar_indices_por_id(registros, indices):
+def ordenar_indices_por_id(registros, indices): # Recursividad
     if len(indices) <= 1:
         return indices
     medio = len(indices) // 2
@@ -169,7 +168,7 @@ def contar_repetidos_por_pares(registros):
     return repetidos
 
 
-# ---------------------------------------------------------------- Etapa 5
+
 def acumular_por_grupo(registros, campo):
     nombres = []
     ganancia_total = []
@@ -229,7 +228,7 @@ def contar_pedidos_por_mes(registros):
     return {"mes_inicial": primero, "pedidos": pedidos, "sin_fecha": sin_fecha}
 
 
-# ---------------------------------------------------------------- Etapa 6
+
 def mezclar_descendente(valores, izq, der):
     resultado = []
     i = j = 0
@@ -269,7 +268,6 @@ def ordenar_grupo_por_ganancia(grupo):
     return nuevo_nombres, nueva_ganancia, nuevos_pedidos, nuevas_perdidas
 
 
-# ---------------------------------------------------------------- Etapa 7
 def buscar_extremos(pedidos, inicio, fin):
     if inicio == fin:
         return inicio, inicio
@@ -290,7 +288,7 @@ def mes_pico_y_valle(reporte):
             etiqueta_mes(reporte["mes_inicial"] + pos_valle), pedidos[pos_valle])
 
 
-# ---------------------------------------------------------------- Exportación
+# Exportar
 def exportar_xlsx(filas, columnas, ruta_salida):
     """Guarda `filas` (lista de listas) con los nombres de `columnas` en un xlsx."""
     pd.DataFrame(filas, columns=columnas).to_excel(ruta_salida, index=False)
@@ -330,7 +328,7 @@ def filas_de_extremos(reporte):
             ("Mes valle de pedidos", mes_valle), ("Pedidos del mes valle", n_valle)]
 
 
-# ---------------------------------------------------------------- Principal
+#  Main
 def _ciudades_distintas(registros):
     ciudades = []
     for r in registros:
